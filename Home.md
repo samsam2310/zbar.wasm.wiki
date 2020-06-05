@@ -1,11 +1,11 @@
 ## API Reference
 
-There are two kind of api:
+There are two kinds of api:
 * Public functions: for easily use
 * C++ mapping objects: for better configurations
 
-First one should be enough in most case, but if user wants to access the low level C++ api, they can use the second one.
-Note that if user creates C++ mapping objects, the `destroy` method of the object must be called to release memory. Otherwise it may cause memory leak in WASM instance memory space.
+First one should be enough in most cases, but if users want to access the low level C++ api, they can use the second one.
+Note that if users create C++ mapping objects, the `destroy` method of the object must be called to release memory. Otherwise it may cause memory leak in WASM instance memory space.
 
 For api details, see [API Reference](https://github.com/samsam2310/zbar.wasm/wiki/API-Reference).
 

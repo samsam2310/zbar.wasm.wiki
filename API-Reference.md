@@ -1,4 +1,4 @@
-## Public function
+## Public functions
 ### scanImageData
 `async (image: ImageData, scanner?: ImageScanner | undefined) => Array<Symbol>`
 
@@ -40,7 +40,7 @@ Array of [Symbol](#Symbol)
 `async () => ImageScanner`
 
 #### Return
-Default global [ImageScanner](#ImageScanner)
+Return the default global [ImageScanner](#ImageScanner) used by public functions.
 
 
 ## ImageScanner
@@ -91,3 +91,9 @@ See [here](http://zbar.sourceforge.net/api/zbar_8h.html#4a438426f3602b9983c57424
 `() => Array<Symbol>`
 
 Return scanned results. See [Symbol](#Symbol).
+
+## Image
+TODO
+
+## Symbol
+TODO
