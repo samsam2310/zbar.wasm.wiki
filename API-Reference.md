@@ -42,6 +42,7 @@ Array of [Symbol](#Symbol)
 ##### Return
 Return the default global [ImageScanner](#ImageScanner) used by public functions.
 
+## Example
 ``` javascript
 const scanner = await getDefaultScanner();
 scanner.setConfig(...);
@@ -98,6 +99,7 @@ See [here](http://zbar.sourceforge.net/api/zbar_8h.html#4a438426f3602b9983c57424
 
 Return last scanned results of the ImageScanner. See [Symbol](#Symbol).
 
+## Example
 ``` javascript
 const scanner = await ImageScanner.create();
 scanner.setConfig(...);
@@ -156,6 +158,7 @@ Image object.
 
 Return scanned results of the Image. See [Symbol](#Symbol).
 
+## Example
 ``` javascript
 const scanner = ...;
 const data = ...;
@@ -179,6 +182,7 @@ image.destroy();
 
 Decode the data with `encoding`, see [TextDecoder](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder).
 
+## Example
 ``` javascript
 const scanner = ...;
 const res = scanner.getResults();
