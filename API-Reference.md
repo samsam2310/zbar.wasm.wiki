@@ -42,7 +42,13 @@ Array of [Symbol](#Symbol)
 ##### Return
 Return the default global [ImageScanner](#ImageScanner) used by public functions.
 
+``` javascript
+const scanner = await getDefaultScanner();
+scanner.setConfig(...);
 
+const image = ...;
+const res = scanImageData(image, scanner);
+```
 # ImageScanner
 Mapping to `ZBar::ImageScanner`, see [here](http://zbar.sourceforge.net/api/classzbar_1_1ImageScanner.html).
 
@@ -92,6 +98,15 @@ See [here](http://zbar.sourceforge.net/api/zbar_8h.html#4a438426f3602b9983c57424
 
 Return last scanned results of the ImageScanner. See [Symbol](#Symbol).
 
+``` javascript
+const scanner = await ImageScanner.create();
+scanner.setConfig(...);
+
+const image = ...;
+scanner.scan(image);
+const res = scanner.getResults();
+scanner.destroy();
+```
 
 # Image
 ## createFromGrayBuffer
@@ -141,6 +156,15 @@ Image object.
 
 Return scanned results of the Image. See [Symbol](#Symbol).
 
+``` javascript
+const scanner = ...;
+const data = ...;
+const image = await Image.createFromRGBABuffer(width, height, data);
+scanner.scan(image);
+const res = image.getSymbols();
+image.destroy();
+```
+
 # Symbol
 * type: ZBarSymbolType, type of the symbol.
 * typeName: string, type of the symbol in string.
@@ -154,3 +178,12 @@ Return scanned results of the Image. See [Symbol](#Symbol).
 `(encoding?: string) => string`
 
 Decode the data with `encoding`, see [TextDecoder](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder).
+
+``` javascript
+const scanner = ...;
+const res = scanner.getResults();
+for (let sym of res) {
+	console.log(sym.typeName);
+	console.log(sym.decode());
+}
+```
